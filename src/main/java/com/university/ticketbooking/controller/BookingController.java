@@ -97,8 +97,8 @@ public class BookingController {
     }
 
     @PostMapping("/{id}/confirm")
-    public ReservationResponse confirm(@PathVariable Long id) {
-        return ReservationResponse.from(bookingService.confirmReservation(id));
+    public ReservationResponse confirm(@PathVariable Long id, @RequestParam(required = false) String promo) {
+        return ReservationResponse.from(bookingService.confirmReservation(id, promo));
     }
 
     @PostMapping("/{id}/cancel")

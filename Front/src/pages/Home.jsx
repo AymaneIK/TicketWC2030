@@ -9,9 +9,10 @@ export default function Home() {
   const { events } = useStore()
   const [i, setI] = useState(0)
   const [cat, setCat] = useState('football')
-  const featured = [events[0], events[10], events[1]]
+  const featured = [events[0], events[10], events[1]].filter(Boolean)
   const e = featured[i]
-  useEffect(() => { const t = setTimeout(() => setI((i + 1) % 3), 7000); return () => clearTimeout(t) }, [i])
+  useEffect(() => { const t = setTimeout(() => setI((i + 1) % featured.length), 7000); return () => clearTimeout(t) }, [i])
+  if (!e) return <p>Aucun événement pour le moment.</p>
   return <>
     <section className="banner">
       <div><p>Le Maroc vibre en live</p><h1>{e.title}</h1><p>{formatDate(e.date)}, {e.city}</p><Countdown date={e.date} />

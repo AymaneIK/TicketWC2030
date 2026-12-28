@@ -1,6 +1,7 @@
 package com.university.ticketbooking.model;
 
 import jakarta.persistence.*;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,7 +34,32 @@ public class Event {
     @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
     private List<EventSeat> eventSeats = new ArrayList<>();
 
+    // Informations d'affichage utilisees par le site
+    private String category;
+    private String city;
+    private String layout;
+    private String teams; // "Maroc:ma,France:fr"
+    private String wiki;  // "fr:Titre|en:Titre"
+    @Column(precision = 10, scale = 2)
+    private BigDecimal basePrice;
+
     protected Event() {}
+
+    public void describe(String category, String city, String layout, String teams, String wiki, BigDecimal basePrice) {
+        this.category = category;
+        this.city = city;
+        this.layout = layout;
+        this.teams = teams;
+        this.wiki = wiki;
+        this.basePrice = basePrice;
+    }
+
+    public String getCategory() { return category; }
+    public String getCity() { return city; }
+    public String getLayout() { return layout; }
+    public String getTeams() { return teams; }
+    public String getWiki() { return wiki; }
+    public BigDecimal getBasePrice() { return basePrice; }
 
     public Event(String title, String description, LocalDateTime startDateTime, Room room) {
         this.title = title;

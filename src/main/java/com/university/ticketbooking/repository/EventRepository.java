@@ -8,4 +8,5 @@ import java.util.List;
 
 public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findByStatus(EventStatus status);
+    boolean existsByTitleAndStartDateTime(String title, java.time.LocalDateTime startDateTime);
 }

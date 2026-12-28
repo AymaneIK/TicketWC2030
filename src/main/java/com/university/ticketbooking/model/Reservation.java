@@ -53,6 +53,10 @@ public class Reservation {
         totalAmount = totalAmount.add(item.getPrice());
     }
 
+    public void applyDiscount(BigDecimal factor) {
+        totalAmount = totalAmount.multiply(factor).setScale(2, java.math.RoundingMode.HALF_UP);
+    }
+
     public Long getId() { return id; }
     public User getUser() { return user; }
     public Event getEvent() { return event; }

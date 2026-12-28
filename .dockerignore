@@ -1,0 +1,4 @@
+**/node_modules
+Front/dist
+target
+.git

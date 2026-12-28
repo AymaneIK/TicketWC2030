@@ -1,10 +1,11 @@
 import { money } from '../i18n'
 import { Link } from 'react-router-dom'
-import { useStore } from '../api'
+import { useStore, useBookings } from '../api'
 import Poster from '../Poster'
 
 export default function Resale() {
-  const { events, bookings } = useStore()
+  const { events } = useStore()
+  const { bookings = [] } = useBookings()
   const listed = bookings.filter(b => b.resale)
   return <><h2>Revente entre fans</h2><p>Les billets mis en revente au prix d’achat.</p>
     {!listed.length && <p>Aucun billet en revente. <Link to="/account/reservations"><b>Mettre un billet en vente</b></Link></p>}

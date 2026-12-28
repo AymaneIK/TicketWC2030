@@ -1,45 +1,42 @@
 import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { api, useStore } from './api'
+import Identity from './Identity'
 
-const DURATION = 10000 // 10 secondes
-const PEOPLE = 248     // personnes devant vous au départ
-
+// File d'attente réelle : le serveur n'admet qu'un nombre limité d'acheteurs à la fois
 export default function WaitingRoom({ children }) {
-  const { id } = useParams()
-  // Si vos places sont déjà bloquées (retour du paiement), pas de nouvelle file
-  const [done, setDone] = useState(() => {
-    const hold = JSON.parse(sessionStorage.getItem('hold') || 'null')
-    return hold?.eventId === Number(id) && hold.until > Date.now()
-  })
-  const [elapsed, setElapsed] = useState(0)
+  const { user } = useStore()
+  const [state, setState] = useState('WAITING')
+  const [error, setError] = useState('')
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (done) return
-    const start = Date.now()
-    const timer = setInterval(() => {
-      const ms = Date.now() - start
-      setElapsed(ms)
-      if (ms >= DURATION) setDone(true)
-    }, 100)
-    return () => clearInterval(timer)
-  }, [done])
+    if (!user.id) return
+    let live = true, timer
+    const path = `/bookings/admission/${user.id}`
+    const handle = status => {
+      if (!live) return
+      setState(status.state)
+      if (status.state === 'WAITING') timer = setTimeout(() => api(path).then(handle).catch(fail), 2000)
+    }
+    const fail = e => live && setError(e.message)
+    setError('')
+    setState('WAITING')
+    sessionStorage.setItem('admitted', user.id)
+    api(path, { method: 'POST' }).then(handle).catch(fail) // la requête reste ouverte tant qu'il n'y a pas de place
+    return () => { live = false; clearTimeout(timer) }
+  }, [user.id, attempt])
 
-  if (done) return children
-
-  const progress = Math.min(elapsed / DURATION, 1)
-
+  if (!user.id) return <Identity title="Identifiez-vous pour réserver" />
+  if (state === 'ACTIVE') return children
+  if (error || state === 'NONE') return <div className="queue box">
+    <h2>{error || 'Vous avez quitté la file d’attente.'}</h2><br />
+    <button className="btn" onClick={() => setAttempt(attempt + 1)}>Réessayer</button>
+  </div>
   return <div className="queue box">
     <div className="queue-spinner" />
     <h2>Vous êtes dans la file d’attente</h2>
-    <p>Ne fermez pas cette page, votre tour arrive.</p>
-    <div className="queue-stats">
-      <div><b>{Math.ceil(PEOPLE * (1 - progress))}</b><span>personnes devant vous</span></div>
-      <div><b>{Math.ceil((DURATION * (1 - progress)) / 1000)} s</b><span>temps restant</span></div>
-    </div>
-    <div className="queue-bar" role="progressbar" aria-valuenow={Math.round(progress * 100)}>
-      <i style={{ width: `${progress * 100}%` }} />
-    </div>
-    {createPortal(<button className="queue-skip" onClick={() => setDone(true)}>passer</button>, document.body)}
+    <p>Ne fermez pas cette page, votre tour arrive.</p><br />
+    <Link className="ghost" to="/events">Quitter la file</Link>
   </div>
 }

@@ -30,7 +30,15 @@ public class Seat {
     }
 
     /** Ex : "A5" */
-    public String getLabel() { return rowLabel + seatNumber; }
+    public String getLabel() {
+        // Stade 3D : "B0322" = tribune basse, bloc 3, rang 22
+        if (rowLabel.matches("[BH]\\d{4}")) {
+            return "Tribune " + (rowLabel.charAt(0) == 'B' ? "Bas" : "Haut")
+                    + ", bloc " + Integer.parseInt(rowLabel.substring(1, 3))
+                    + ", rang " + Integer.parseInt(rowLabel.substring(3)) + ", place " + seatNumber;
+        }
+        return rowLabel + seatNumber;
+    }
 
     public Long getId() { return id; }
     public Room getRoom() { return room; }
