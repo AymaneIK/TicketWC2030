@@ -1,0 +1,400 @@
+[
+ {
+  "category": "football",
+  "title": "Maroc vs France",
+  "date": "2030-06-13T21:00",
+  "venue": "Grand Stade de Tanger",
+  "city": "Tanger",
+  "price": 600,
+  "id": 1,
+  "teams": [
+   {
+    "name": "Maroc",
+    "flag": "ma"
+   },
+   {
+    "name": "France",
+    "flag": "fr"
+   }
+  ]
+ },
+ {
+  "category": "football",
+  "title": "Maroc vs Espagne",
+  "date": "2030-06-16T18:00",
+  "venue": "Grand Stade Hassan II",
+  "city": "Benslimane",
+  "price": 400,
+  "id": 2,
+  "teams": [
+   {
+    "name": "Maroc",
+    "flag": "ma"
+   },
+   {
+    "name": "Espagne",
+    "flag": "es"
+   }
+  ]
+ },
+ {
+  "category": "football",
+  "title": "Maroc vs Portugal",
+  "date": "2030-06-19T21:00",
+  "venue": "Stade Moulay Abdellah",
+  "city": "Rabat",
+  "price": 400,
+  "id": 3,
+  "teams": [
+   {
+    "name": "Maroc",
+    "flag": "ma"
+   },
+   {
+    "name": "Portugal",
+    "flag": "pt"
+   }
+  ]
+ },
+ {
+  "category": "football",
+  "title": "Brésil vs Argentine",
+  "date": "2030-06-29T20:00",
+  "venue": "Grand Stade de Marrakech",
+  "city": "Marrakech",
+  "price": 750,
+  "id": 4,
+  "teams": [
+   {
+    "name": "Brésil",
+    "flag": "br"
+   },
+   {
+    "name": "Argentine",
+    "flag": "ar"
+   }
+  ]
+ },
+ {
+  "category": "football",
+  "title": "Sénégal vs Angleterre",
+  "date": "2030-07-05T20:00",
+  "venue": "Grand Stade d’Agadir",
+  "city": "Agadir",
+  "price": 900,
+  "id": 5,
+  "teams": [
+   {
+    "name": "Sénégal",
+    "flag": "sn"
+   },
+   {
+    "name": "Angleterre",
+    "flag": "gb-eng"
+   }
+  ]
+ },
+ {
+  "category": "basket",
+  "title": "AS Salé vs FUS Rabat",
+  "date": "2027-01-16T18:00",
+  "venue": "Salle Fath",
+  "city": "Rabat",
+  "price": 60,
+  "id": 6
+ },
+ {
+  "category": "basket",
+  "title": "Wydad AC vs Raja CA",
+  "date": "2027-01-30T19:00",
+  "venue": "Salle Mohammed V",
+  "city": "Casablanca",
+  "price": 80,
+  "id": 7
+ },
+ {
+  "category": "basket",
+  "title": "IR Tanger vs AS Salé",
+  "date": "2027-02-13T17:00",
+  "venue": "Salle Badr",
+  "city": "Tanger",
+  "price": 50,
+  "id": 8
+ },
+ {
+  "category": "basket",
+  "title": "MAS Fès vs Wydad AC",
+  "date": "2027-02-27T18:00",
+  "venue": "Salle 11 Janvier",
+  "city": "Fès",
+  "price": 50,
+  "id": 9
+ },
+ {
+  "category": "basket",
+  "title": "Coupe du Trône : finale",
+  "date": "2027-05-15T19:00",
+  "venue": "Salle Ibn Yassine",
+  "city": "Rabat",
+  "price": 100,
+  "id": 10
+ },
+ {
+  "category": "concert",
+  "title": "ElGrandeToto",
+  "date": "2027-04-10T21:00",
+  "venue": "Complexe Mohammed V",
+  "city": "Casablanca",
+  "price": 300,
+  "id": 11,
+  "wiki": [
+   "fr:ElGrandeToto",
+   "en:ElGrandeToto"
+  ]
+ },
+ {
+  "category": "concert",
+  "title": "Shakira",
+  "date": "2027-05-08T21:00",
+  "venue": "OLM Souissi",
+  "city": "Rabat",
+  "price": 600,
+  "id": 12,
+  "wiki": [
+   "en:Shakira"
+  ]
+ },
+ {
+  "category": "concert",
+  "title": "The Weeknd",
+  "date": "2027-06-05T21:00",
+  "venue": "Palais Moulay Hafid",
+  "city": "Tanger",
+  "price": 200,
+  "id": 13,
+  "wiki": [
+   "en:The Weeknd"
+  ]
+ },
+ {
+  "category": "concert",
+  "title": "Dua Lipa",
+  "date": "2027-07-17T22:00",
+  "venue": "Plage d’Agadir",
+  "city": "Agadir",
+  "price": 350,
+  "id": 14,
+  "wiki": [
+   "en:Dua Lipa"
+  ]
+ },
+ {
+  "category": "concert",
+  "title": "Manal",
+  "date": "2027-09-11T21:00",
+  "venue": "Théâtre Royal",
+  "city": "Marrakech",
+  "price": 220,
+  "id": 15
+ },
+ {
+  "category": "football",
+  "title": "Maroc vs Mali",
+  "teams": [
+   {
+    "name": "Maroc",
+    "flag": "ma"
+   },
+   {
+    "name": "Mali",
+    "flag": "ml"
+   }
+  ],
+  "date": "2030-06-20T20:00",
+  "venue": "Grand Stade Hassan II",
+  "city": "Benslimane",
+  "price": 350,
+  "id": 16
+ },
+ {
+  "category": "football",
+  "title": "Allemagne vs Japon",
+  "teams": [
+   {
+    "name": "Allemagne",
+    "flag": "de"
+   },
+   {
+    "name": "Japon",
+    "flag": "jp"
+   }
+  ],
+  "date": "2030-06-21T20:00",
+  "venue": "Stade Moulay Abdellah",
+  "city": "Rabat",
+  "price": 400,
+  "id": 17
+ },
+ {
+  "category": "football",
+  "title": "Égypte vs Nigeria",
+  "teams": [
+   {
+    "name": "Égypte",
+    "flag": "eg"
+   },
+   {
+    "name": "Nigeria",
+    "flag": "ng"
+   }
+  ],
+  "date": "2030-06-22T20:00",
+  "venue": "Grand Stade de Marrakech",
+  "city": "Marrakech",
+  "price": 450,
+  "id": 18
+ },
+ {
+  "category": "football",
+  "title": "Italie vs Pays-Bas",
+  "teams": [
+   {
+    "name": "Italie",
+    "flag": "it"
+   },
+   {
+    "name": "Pays-Bas",
+    "flag": "nl"
+   }
+  ],
+  "date": "2030-06-23T20:00",
+  "venue": "Grand Stade d’Agadir",
+  "city": "Agadir",
+  "price": 500,
+  "id": 19
+ },
+ {
+  "category": "football",
+  "title": "Belgique vs Croatie",
+  "teams": [
+   {
+    "name": "Belgique",
+    "flag": "be"
+   },
+   {
+    "name": "Croatie",
+    "flag": "hr"
+   }
+  ],
+  "date": "2030-06-24T20:00",
+  "venue": "Grand Stade de Tanger",
+  "city": "Tanger",
+  "price": 550,
+  "id": 20
+ },
+ {
+  "category": "basket",
+  "title": "FUS Rabat vs Raja CA",
+  "date": "2027-03-06T18:00",
+  "venue": "Salle Fath",
+  "city": "Rabat",
+  "price": 50,
+  "id": 21
+ },
+ {
+  "category": "basket",
+  "title": "Raja CA vs IR Tanger",
+  "date": "2027-03-11T18:00",
+  "venue": "Salle Mohammed V",
+  "city": "Casablanca",
+  "price": 60,
+  "id": 22
+ },
+ {
+  "category": "basket",
+  "title": "MAS Fès vs AS Salé",
+  "date": "2027-03-16T18:00",
+  "venue": "Salle 11 Janvier",
+  "city": "Fès",
+  "price": 70,
+  "id": 23
+ },
+ {
+  "category": "basket",
+  "title": "IR Tanger vs Wydad AC",
+  "date": "2027-03-21T18:00",
+  "venue": "Salle Badr",
+  "city": "Tanger",
+  "price": 80,
+  "id": 24
+ },
+ {
+  "category": "basket",
+  "title": "AS Salé vs Wydad AC",
+  "date": "2027-03-26T18:00",
+  "venue": "Salle Fath",
+  "city": "Rabat",
+  "price": 90,
+  "id": 25
+ },
+ {
+  "category": "concert",
+  "title": "Coldplay",
+  "wiki": [
+   "en:Coldplay"
+  ],
+  "date": "2027-10-02T21:00",
+  "venue": "Complexe Mohammed V",
+  "city": "Casablanca",
+  "price": 500,
+  "id": 26
+ },
+ {
+  "category": "concert",
+  "title": "Ed Sheeran",
+  "wiki": [
+   "en:Ed Sheeran"
+  ],
+  "date": "2027-10-08T21:00",
+  "venue": "OLM Souissi",
+  "city": "Rabat",
+  "price": 550,
+  "id": 27
+ },
+ {
+  "category": "concert",
+  "title": "Rihanna",
+  "wiki": [
+   "en:Rihanna"
+  ],
+  "date": "2027-10-14T21:00",
+  "venue": "Plage d’Agadir",
+  "city": "Agadir",
+  "price": 600,
+  "id": 28
+ },
+ {
+  "category": "concert",
+  "title": "Burna Boy",
+  "wiki": [
+   "en:Burna Boy"
+  ],
+  "date": "2027-10-20T21:00",
+  "venue": "Théâtre Royal",
+  "city": "Marrakech",
+  "price": 650,
+  "id": 29
+ },
+ {
+  "category": "concert",
+  "title": "Travis Scott",
+  "wiki": [
+   "en:Travis Scott"
+  ],
+  "date": "2027-10-26T21:00",
+  "venue": "Palais Moulay Hafid",
+  "city": "Tanger",
+  "price": 700,
+  "id": 30
+ }
+]
