@@ -147,6 +147,19 @@ public class BookingService {
         return reservation;
     }
 
+    /** Confirmation avec code promo (MAROC10 : -10 % sur le total). */
+    @Transactional
+    public Reservation confirmReservation(Long reservationId, String promo) {
+        Reservation reservation = confirmReservation(reservationId);
+        if (promo != null && !promo.isBlank()) {
+            if (!"MAROC10".equalsIgnoreCase(promo.trim())) {
+                throw new BusinessException("Code promo inconnu");
+            }
+            reservation.applyDiscount(new java.math.BigDecimal("0.90"));
+        }
+        return reservation;
+    }
+
     // ------------------------------------------------------------------
     // ANNULATION : PENDING ou CONFIRMED -> CANCELLED, sieges AVAILABLE
     // ------------------------------------------------------------------

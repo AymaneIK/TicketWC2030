@@ -97,3 +97,4 @@ footer p svg,.socials svg{color:#fff;margin:0;flex:none}
 .queue-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0}.queue-stats b{display:block;font-size:36px;color:var(--v);font-variant-numeric:tabular-nums}.queue-stats span{font-size:13px}
 .queue-bar{height:12px;border-radius:12px;background:var(--line);overflow:hidden}.queue-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a0c1e,#c9972b);transition:width .1s linear}
 .queue-skip{position:fixed;left:10px;bottom:10px;z-index:30;border:0;background:none;color:var(--ink);font-size:10px;opacity:.3;cursor:pointer}.queue-skip:hover{opacity:1}
+form.checkout{margin-top:20px}.account form.checkout{margin:0}.seat.z216{background:#d5d2e0}.seat.z216.sel{background:var(--v)}.seat.z216.busy{background:#555}

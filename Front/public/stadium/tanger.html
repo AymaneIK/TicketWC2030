@@ -36,7 +36,6 @@
   <button id="view" hidden>Voir depuis ce siège</button>
   <button id="back" hidden>Retour au stade</button>
   <button id="roofBtn">Masquer le toit</button>
-  <button id="sim">Simuler des ventes</button>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -174,7 +173,7 @@ for (const tier of TIERS) for (let r = 0; r < tier.rows; r++) {
     const dir = line[i + 1].clone().sub(line[i]);
     seats.push({ id: seats.length + 1, pos, angle: Math.atan2(dir.z, -dir.x),
       label: `Tribune ${tier.name}, bloc ${b + 1}, rang ${r + 1}, place ${++number}`,
-      status: Math.random() < 0.55 ? 'AVAILABLE' : Math.random() < 0.85 ? 'SOLD' : 'HELD' });
+      status: 'AVAILABLE' });
   }
 }
 const chairGeo = mergeGeometries([new THREE.BoxGeometry(0.46, 0.08, 0.42).translate(0, 0.42, 0), new THREE.BoxGeometry(0.46, 0.46, 0.07).translate(0, 0.68, 0.22)]);
@@ -243,7 +242,6 @@ function renderList() {
   }));
 }
 
-// C'est ici que le message WebSocket arrivera plus tard
 window.setSeatStatus = (id, status) => {
   const s = seats[id - 1]; if (!s) return;
   s.status = status;
@@ -251,6 +249,17 @@ window.setSeatStatus = (id, status) => {
   draw(s);
   if (lost) { refreshMarkers(); renderList(); }
 };
+
+// Places réservées ou vendues, envoyées par le site depuis la base de données
+const byLabel = new Map(seats.map(s => [s.label, s.id]));
+let marked = [];
+addEventListener('message', e => {
+  if (e.origin !== location.origin || e.source !== parent || e.data.type !== 'taken') return;
+  const next = new Map(e.data.taken.map(t => [byLabel.get(t.label), t.status]));
+  marked.filter(id => !next.has(id)).forEach(id => setSeatStatus(id, 'AVAILABLE'));
+  next.forEach((status, id) => id && setSeatStatus(id, status));
+  marked = [...next.keys()].filter(Boolean);
+});
 
 // Siège le plus proche du rayon de la souris
 const ray = new THREE.Raycaster(), tmp = new THREE.Vector3();
@@ -332,9 +341,6 @@ addEventListener('pointerup', e => {
   draw(s); refreshMarkers(); renderList(); $('view').hidden = false;
   });
 $('roofBtn').onclick = e => { roof.visible = !roof.visible; e.target.textContent = roof.visible ? 'Masquer le toit' : 'Afficher le toit'; };
-$('sim').onclick = () => {
-  for (let i = 0; i < 1500; i++) setSeatStatus(1 + Math.floor(Math.random() * seats.length), Math.random() < 0.7 ? 'SOLD' : 'HELD');
-};
 console.log(seats.length + ' sièges');
 parent.postMessage({ type: 'ready' }, location.origin);
 renderer.setAnimationLoop(() => {

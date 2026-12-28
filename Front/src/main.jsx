@@ -10,7 +10,7 @@ import Resale from './pages/Resale'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { Ticket } from 'lucide-react'
-import { StoreProvider } from './api'
+import { StoreProvider, api } from './api'
 import Home from './pages/Home'
 import Events from './pages/Events'
 import Event from './pages/Event'
@@ -25,6 +25,13 @@ function Shell() {
   const lang = getPref('lang', 'fr')
   useEffect(() => { document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr' }, [lang])
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  // En quittant la réservation, on libère sa place dans la file
+  useEffect(() => {
+    const admitted = sessionStorage.getItem('admitted')
+    if (!admitted || /^\/(seats|checkout)/.test(pathname)) return
+    sessionStorage.removeItem('admitted')
+    api(`/bookings/admission/${admitted}`, { method: 'DELETE' }).catch(() => {})
+  }, [pathname])
   return <>
     <Header openPrefs={() => setOpen(true)} />
     <main key={pathname + lang + getPref('currency', 'MAD')} className="page"><AppRoutes /></main>

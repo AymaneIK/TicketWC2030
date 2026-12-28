@@ -13,3 +13,6 @@ Thumbs.db
 logs/
 application-local.properties
 .env
+
+node_modules/
+Front/dist/

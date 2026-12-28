@@ -14,7 +14,7 @@ function build(basket) {
       const a = (i + 0.5) / count * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a)
       if (Math.abs(c) < 0.07 || Math.abs(s) < 0.07) continue // allées
       const k = basket ? 1 / Math.max(Math.abs(c), Math.abs(s)) * 0.9 : 1
-      seats.push({ id: seats.length, zone, x: 450 + rx * c * k, y: 320 + ry * s * k, busy: seats.length % 11 === 3 })
+      seats.push({ id: seats.length, zone, x: 450 + rx * c * k, y: 320 + ry * s * k })
     }
   }
   return seats

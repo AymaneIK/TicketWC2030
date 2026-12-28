@@ -20,7 +20,15 @@ Application universitaire de reservation de places avec gestion des reservations
    Dans Eclipse : Run > Run Configurations > Java Application > onglet Environment.
 2. Lancer `ConcurrentTicketBookingApplication` (Run As > Java Application)
    ou `mvn spring-boot:run`.
-3. Ouvrir http://localhost:8080
+3. Le site React est dans `Front/`.
+
+### Developpement complet (site + API + base)
+```
+docker compose up -d                          # MySQL local
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+cd Front && npm install && npm run dev        # http://localhost:8080
+```
+Le `Dockerfile` construit le site et l'API dans une seule application.
 
 ## Tests
 `mvn test` (H2 en memoire, MySQL non necessaire) ou clic droit > Run As > JUnit Test.

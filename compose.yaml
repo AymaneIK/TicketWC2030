@@ -1,0 +1,9 @@
+# MySQL local pour le developpement
+services:
+  mysql:
+    image: mysql:9
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: ticket_booking
+    ports:
+      - "127.0.0.1:3306:3306"

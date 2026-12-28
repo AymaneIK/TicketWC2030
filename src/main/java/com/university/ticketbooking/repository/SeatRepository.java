@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface SeatRepository extends JpaRepository<Seat, Long> {
     List<Seat> findByRoomIdOrderByRowLabelAscSeatNumberAsc(Long roomId);
+    java.util.Optional<Seat> findByRoomIdAndRowLabelAndSeatNumber(Long roomId, String rowLabel, int seatNumber);
 }
