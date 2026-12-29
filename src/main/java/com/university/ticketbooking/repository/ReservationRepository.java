@@ -18,6 +18,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     List<Reservation> findByStatusAndExpiresAtBefore(ReservationStatus status, LocalDateTime time);
 
+    List<Reservation> findByStatusAndForResaleTrueOrderByCreatedAtDesc(ReservationStatus status);
+
     /** Verrou sur la reservation : confirmer / annuler / expirer ne peuvent pas se chevaucher. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select r from Reservation r where r.id = :id")

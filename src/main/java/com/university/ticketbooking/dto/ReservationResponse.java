@@ -10,7 +10,7 @@ import java.util.List;
 public record ReservationResponse(Long id, Long userId, Long eventId, String eventTitle,
                                   ReservationStatus status, LocalDateTime createdAt,
                                   LocalDateTime expiresAt, BigDecimal totalAmount,
-                                  List<ReservationItemResponse> items) {
+                                  boolean forResale, List<ReservationItemResponse> items) {
 
     public static ReservationResponse from(Reservation r) {
         return new ReservationResponse(
@@ -22,6 +22,7 @@ public record ReservationResponse(Long id, Long userId, Long eventId, String eve
                 r.getCreatedAt(),
                 r.getExpiresAt(),
                 r.getTotalAmount(),
+                r.isForResale(),
                 r.getItems().stream().map(ReservationItemResponse::from).toList());
     }
 }

@@ -16,9 +16,13 @@ export function Confirmation() {
 }
 
 export default function Account({ tab }) {
-  const { events, favorites, toggleResale, user, setUser } = useStore()
+  const { events, favorites, user, setUser } = useStore()
   const { bookings, error, reload } = useBookings()
   const [failure, setFailure] = useState('')
+  const toggleResale = id => {
+    setFailure('')
+    api(`/bookings/${id}/resale`, { method: 'POST' }).then(reload).catch(e => setFailure(e.message))
+  }
   const cancel = id => {
     if (!window.confirm(t('Annuler cette réservation et ses billets ?'))) return
     api(`/bookings/${id}/cancel`, { method: 'POST' }).then(reload).catch(e => setFailure(e.message))

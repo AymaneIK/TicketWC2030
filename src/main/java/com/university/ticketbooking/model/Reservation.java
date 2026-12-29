@@ -35,6 +35,9 @@ public class Reservation {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount = BigDecimal.ZERO;
 
+    @Column(nullable = false)
+    private boolean forResale = false;
+
     @OneToMany(mappedBy = "reservation", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<ReservationItem> items = new ArrayList<>();
 
@@ -65,5 +68,7 @@ public class Reservation {
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getExpiresAt() { return expiresAt; }
     public BigDecimal getTotalAmount() { return totalAmount; }
+    public boolean isForResale() { return forResale; }
+    public void setForResale(boolean forResale) { this.forResale = forResale; }
     public List<ReservationItem> getItems() { return items; }
 }

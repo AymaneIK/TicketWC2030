@@ -31,7 +31,6 @@ export function StoreProvider({ children }) {
   const [events, setEvents] = useState(null)
   const [error, setError] = useState(false)
   const [favorites, setFavorites] = useStored('favorites', [])
-  const [resale, setResale] = useStored('resale', [])
   const [user, setUser] = useStored('account', { name: '', email: '', city: '' })
 
   useEffect(() => { api('/events?status=PUBLISHED').then(list => setEvents(list.map(toEvent).sort((a, b) => a.id - b.id))).catch(() => setError(true)) }, [])
@@ -52,12 +51,12 @@ export function StoreProvider({ children }) {
   if (error) return <main>{t('Impossible de charger les événements. Rechargez la page.')}</main>
   if (!events) return <main>{t('Chargement…')}</main>
   const flip = set => id => set(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id])
-  return <Store.Provider value={{ events, favorites, toggleFavorite: flip(setFavorites), resale, toggleResale: flip(setResale), user, setUser, login }}>{children}</Store.Provider>
+  return <Store.Provider value={{ events, favorites, toggleFavorite: flip(setFavorites), user, setUser, login }}>{children}</Store.Provider>
 }
 
 // Réservations confirmées de l'utilisateur, lues dans la base
 export function useBookings() {
-  const { user, resale } = useStore()
+  const { user } = useStore()
   const [list, setList] = useState(null)
   const [error, setError] = useState('')
   const load = () => {
@@ -67,9 +66,24 @@ export function useBookings() {
       .catch(e => setError(e.message))
   }
   useEffect(load, [user.id])
-  return { bookings: list?.map(b => ({ ...b, resale: resale.includes(b.id) })), error, reload: load }
+  return { bookings: list, error, reload: load }
 }
+
+// Tous les billets mis en revente (visible par tous les utilisateurs)
+export function useResaleListings() {
+  const [list, setList] = useState(null)
+  const [error, setError] = useState('')
+  const load = () => {
+    api('/bookings/resale')
+      .then(all => setList(all.map(toBooking)))
+      .catch(e => setError(e.message))
+  }
+  useEffect(load, [])
+  return { listings: list, error, reload: load }
+}
+
 export const toBooking = r => ({
   id: r.id, eventId: r.eventId, count: r.items.length, total: Number(r.totalAmount),
+  resale: Boolean(r.forResale),
   seats: r.items.map(i => i.seatLabel), codes: r.items.map(i => i.ticketCode).filter(Boolean),
 })

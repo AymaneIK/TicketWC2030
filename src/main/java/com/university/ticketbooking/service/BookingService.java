@@ -176,6 +176,7 @@ public class BookingService {
         }
 
         setSeatsStatus(reservation, SeatStatus.AVAILABLE);
+        reservation.setForResale(false);
         reservation.setStatus(ReservationStatus.CANCELLED);
 
         publishSeatsChanged(reservation, SeatStatus.AVAILABLE);
@@ -212,6 +213,21 @@ public class BookingService {
                 .stream()
                 .map(Reservation::getId)
                 .toList();
+    }
+
+    @Transactional
+    public Reservation toggleResale(Long reservationId) {
+        Reservation reservation = lockReservation(reservationId);
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new BusinessException("Seule une reservation confirmee peut etre mise en revente");
+        }
+        reservation.setForResale(!reservation.isForResale());
+        return reservation;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Reservation> getResaleListings() {
+        return reservationRepository.findByStatusAndForResaleTrueOrderByCreatedAtDesc(ReservationStatus.CONFIRMED);
     }
 
     // ------------------------------------------------------------------
