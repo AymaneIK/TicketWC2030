@@ -1,4 +1,4 @@
-import { money } from './i18n'
+import { money, t } from './i18n'
 
 export const zones = [['Or', 2, '#d8a92e'], ['Argent', 1.5, '#8f98a8'], ['Normal', 1, '#b9b3c9']]
 
@@ -22,16 +22,16 @@ function build(basket) {
 export const stadiumSeats = build(false), courtSeats = build(true)
 
 export default function Arena({ basket, seats, selected, toggle, price }) {
-  return <svg className="arena" viewBox="0 0 900 640" role="group" aria-label="Plan de la salle">
+  return <svg className="arena" viewBox="0 0 900 640" role="group" aria-label={t('Plan de la salle')}>
     <g fill="none" stroke="#fff" strokeWidth="2">
       {basket ? <><rect x="300" y="230" width="300" height="180" fill="#c98a4b" /><path d="M450 230V410M300 270h60v100h-60M600 270h-60v100h60" /><circle cx="450" cy="320" r="32" /></>
         : <><rect x="300" y="225" width="300" height="190" rx="4" fill="#1f8f45" /><path d="M450 225V415M300 270h45v100h-45M600 270h-45v100h45" /><circle cx="450" cy="320" r="40" /></>}
     </g>
-    <g className="stands"><text x="450" y="14">Tribune Nord</text><text x="450" y="636">Tribune Sud</text><text x="16" y="320" transform="rotate(-90 16 320)">Ouest</text><text x="884" y="320" transform="rotate(90 884 320)">Est</text></g>
-    {seats.map(s => <circle key={s.id} cx={s.x} cy={s.y} r="6.5" role="button" tabIndex={s.busy ? -1 : 0} aria-label={`Place ${s.id + 1}`}
+    <g className="stands"><text x="450" y="14">{t('Tribune Nord')}</text><text x="450" y="636">{t('Tribune Sud')}</text><text x="16" y="320" transform="rotate(-90 16 320)">{t('Ouest')}</text><text x="884" y="320" transform="rotate(90 884 320)">{t('Est')}</text></g>
+    {seats.map(s => <circle key={s.id} cx={s.x} cy={s.y} r="6.5" role="button" tabIndex={s.busy ? -1 : 0} aria-label={t('Place {n}', { n: s.id + 1 })}
       fill={s.busy ? '#555' : selected.includes(s.id) ? '#c1122f' : zones[s.zone][2]} className={selected.includes(s.id) ? 'picked' : ''}
       onClick={() => !s.busy && toggle(s.id)} onKeyDown={k => k.key === 'Enter' && !s.busy && toggle(s.id)}>
-      <title>{s.busy ? 'Occupé' : `${zones[s.zone][0]} : ${money(price * zones[s.zone][1])}`}</title>
+      <title>{s.busy ? t('Occupé') : `${t(zones[s.zone][0])} : ${money(price * zones[s.zone][1])}`}</title>
     </circle>)}
   </svg>
 }

@@ -98,3 +98,40 @@ footer p svg,.socials svg{color:#fff;margin:0;flex:none}
 .queue-bar{height:12px;border-radius:12px;background:var(--line);overflow:hidden}.queue-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a0c1e,#c9972b);transition:width .1s linear}
 .queue-skip{position:fixed;left:10px;bottom:10px;z-index:30;border:0;background:none;color:var(--ink);font-size:10px;opacity:.3;cursor:pointer}.queue-skip:hover{opacity:1}
 form.checkout{margin-top:20px}.account form.checkout{margin:0}.seat.z216{background:#d5d2e0}.seat.z216.sel{background:var(--v)}.seat.z216.busy{background:#555}
+/* Digital E-Ticket Pass */
+.ticket-page{max-width:760px;margin:0 auto 32px}
+.ticket-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.ticket-actions>div{display:flex;gap:8px;flex-wrap:wrap}
+.ticket-actions button{display:inline-flex;align-items:center;gap:6px}
+.epass{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 24px 60px #0000002e;position:relative}
+.epass-hero{position:relative;background:#1a050a}
+.epass-hero .poster{border-radius:0;margin:0;aspect-ratio:16/9}
+.epass-fallback{aspect-ratio:16/9;display:grid;place-items:center;font:800 32px system-ui;color:#fff;background:linear-gradient(120deg,#3d0410,#9b1128)}
+.epass-hero-overlay{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;background:linear-gradient(to bottom,#00000080,transparent 48%)}
+.epass-brand{background:#00000099;backdrop-filter:blur(8px);color:#f3d58a;border:1px solid #c9972b99;border-radius:999px;padding:6px 14px;font:800 13px system-ui;letter-spacing:.4px}
+.epass-valid{display:inline-flex;align-items:center;gap:6px;background:#0a5c3ee6;color:#fff;border-radius:999px;padding:6px 14px;font:700 12px system-ui;letter-spacing:.3px}
+.epass-body{padding:26px 28px 22px}
+.epass-cat{color:var(--v);font:800 12px system-ui;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 6px}
+.epass-title{font-size:clamp(24px,4vw,34px);margin:0 0 14px;line-height:1.15}
+.epass-meta{display:flex;flex-wrap:wrap;gap:12px 24px;margin-bottom:20px;opacity:.9;font-size:15px}
+.epass-meta>div{display:inline-flex;align-items:center;gap:8px}
+.epass-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.epass-cell{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.epass-cell small{display:flex;align-items:center;gap:5px;font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.7;margin-bottom:5px}
+.epass-cell b{font-size:15px;word-break:break-word}
+.epass-cut{position:relative;height:28px;display:flex;align-items:center}
+.epass-cut span{width:100%;border-top:2px dashed var(--line)}
+.epass-cut::before,.epass-cut::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.epass-cut::before{left:-15px}.epass-cut::after{right:-15px}
+.epass-stub{display:flex;align-items:center;gap:24px;padding:18px 28px 26px;flex-wrap:wrap}
+.epass-qr{width:148px;height:148px;background:#fff;padding:8px;border-radius:14px;border:2px solid #c9972b;box-shadow:0 8px 20px #00000018;flex:none}
+.epass-stub-info{flex:1;min-width:200px}
+.epass-stub-info small{font-size:11px;text-transform:uppercase;letter-spacing:.8px;opacity:.7;display:block;margin-bottom:6px}
+.epass-code{display:inline-block;font:800 18px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:10px;color:var(--v)}
+.epass-stub-info p{font-size:13px;opacity:.8;margin:0}
+@media print{
+  header,.bottom,.no-print{display:none!important}
+  body::before{display:none!important}
+  main{padding:0!important}
+  .epass{box-shadow:none;border:1px solid #ccc}
+}

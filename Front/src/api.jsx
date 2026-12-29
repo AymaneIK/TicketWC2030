@@ -1,13 +1,15 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
+import { dateLocale, t } from './i18n'
+
 export const categories = { football: 'Football', basket: 'Basket', concert: 'Concerts' }
-export const formatDate = d => new Date(d).toLocaleString('fr-MA', { dateStyle: 'long', timeStyle: 'short' })
+export const formatDate = d => new Date(d).toLocaleString(dateLocale(), { dateStyle: 'long', timeStyle: 'short' })
 
 export async function api(path, { method = 'GET', body, ...options } = {}) {
   const response = await fetch(`/api${path}`, { method, ...options, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body && JSON.stringify(body) })
   if (response.status === 204) return null
   const data = await response.json().catch(() => null)
-  if (!response.ok) throw Object.assign(new Error(data?.message || 'Le serveur ne répond pas. Réessayez.'), { status: response.status })
+  if (!response.ok) throw Object.assign(new Error(data?.message || t('Le serveur ne répond pas. Réessayez.')), { status: response.status })
   return data
 }
 
@@ -47,8 +49,8 @@ export function StoreProvider({ children }) {
     setUser(u => ({ ...u, id: account.id, name: account.name, email: account.email }))
   }
 
-  if (error) return <main>Impossible de charger les événements. Rechargez la page.</main>
-  if (!events) return <main>Chargement…</main>
+  if (error) return <main>{t('Impossible de charger les événements. Rechargez la page.')}</main>
+  if (!events) return <main>{t('Chargement…')}</main>
   const flip = set => id => set(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id])
   return <Store.Provider value={{ events, favorites, toggleFavorite: flip(setFavorites), resale, toggleResale: flip(setResale), user, setUser, login }}>{children}</Store.Provider>
 }

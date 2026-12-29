@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { money } from '../i18n'
+import { money, t } from '../i18n'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { api, useStore, useBookings, formatDate } from '../api'
 import Identity from '../Identity'
@@ -9,10 +9,10 @@ import Poster from '../Poster'
 export function Confirmation() {
   const booking = useLocation().state
   const e = useStore().events.find(x => x.id === booking?.eventId)
-  if (!e) return <p>Aucune réservation récente. <Link to="/events">Voir les événements</Link></p>
-  return <div className="center" style={{ margin: 'auto' }}><div className="check">✓</div><h2>Réservation confirmée !</h2>
-    <div className="box"><b>{e.title}</b><br />{formatDate(e.date)}<br />{booking.count} place(s), {money(booking.total)}</div><br />
-    <Link className="btn" to="/account/reservations">Voir mes réservations</Link></div>
+  if (!e) return <p>{t('Aucune réservation récente.')} <Link to="/events">{t('Voir les événements')}</Link></p>
+  return <div className="center" style={{ margin: 'auto' }}><div className="check">✓</div><h2>{t('Réservation confirmée !')}</h2>
+    <div className="box"><b>{e.title}</b><br />{formatDate(e.date)}<br />{t('seats_count', { count: booking.count })}, {money(booking.total)}</div><br />
+    <Link className="btn" to="/account/reservations">{t('Voir mes réservations')}</Link></div>
 }
 
 export default function Account({ tab }) {
@@ -20,26 +20,40 @@ export default function Account({ tab }) {
   const { bookings, error, reload } = useBookings()
   const [failure, setFailure] = useState('')
   const cancel = id => {
-    if (!window.confirm('Annuler cette réservation et ses billets ?')) return
+    if (!window.confirm(t('Annuler cette réservation et ses billets ?'))) return
     api(`/bookings/${id}/cancel`, { method: 'POST' }).then(reload).catch(e => setFailure(e.message))
   }
   return <div className="account">
     <nav>{[['reservations', 'Mes réservations'], ['profile', 'Mon profil'], ['favorites', 'Mes favoris'], ['settings', 'Paramètres']].map(([to, l]) =>
-      <NavLink key={to} to={`/account/${to}`} className={({ isActive }) => isActive ? 'on' : ''}>{l}</NavLink>)}</nav>
+      <NavLink key={to} to={`/account/${to}`} className={({ isActive }) => isActive ? 'on' : ''}>{t(l)}</NavLink>)}</nav>
     <section>
-      {tab === 'reservations' && <><h2>Mes réservations</h2>
+      {tab === 'reservations' && <><h2>{t('Mes réservations')}</h2>
         {(error || failure) && <p className="hold urgent" role="alert">{error || failure}</p>}
-        {!bookings ? <p>Chargement…</p> : !bookings.length && <p>Aucune réservation. <Link to="/events">Voir les événements</Link></p>}
+        {!bookings ? <p>{t('Chargement…')}</p> : !bookings.length && <p>{t('Aucune réservation.')} <Link to="/events">{t('Voir les événements')}</Link></p>}
         {bookings?.map(b => { const e = events.find(x => x.id === b.eventId); return e && <div key={b.id} className="box item"><div className="mini"><Poster e={e} /></div>
-          <div><b>{e.title}</b><br />{formatDate(e.date)}<br />{b.count} place(s), {money(b.total)}{b.seats.map((s, i) => <small key={s} style={{ display: 'block' }}>{s} · {b.codes[i]}</small>)}</div>
-          {b.codes.map(code => <img key={code} className="qr" alt={`Billet QR ${code}`} src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${code}`} />)}
-          <button className="ghost" onClick={() => toggleResale(b.id)}>{b.resale ? 'Retirer de la revente' : 'Revendre'}</button>
-          <button className="ghost" onClick={() => cancel(b.id)}>Annuler</button></div> })}</>}
-      {tab === 'profile' && <div className="col"><h2>Mon profil</h2>
-        <Identity key={user.id} title={user.id ? 'Compte connecté' : 'Se connecter'} action={user.id ? 'Changer de compte' : 'Se connecter'} />
-        <label>Ville<input value={user.city} onChange={ev => setUser({ ...user, city: ev.target.value })} /></label></div>}
-      {tab === 'favorites' && <><h2>Mes favoris</h2><EventList items={events.filter(e => favorites.includes(e.id))} empty="Aucun favori pour le moment." /></>}
-      {tab === 'settings' && <div className="col"><h2>Paramètres</h2><button className="ghost" onClick={() => { localStorage.clear(); sessionStorage.clear(); location.reload() }}>Me déconnecter et effacer mes données locales</button></div>}
+          <div><b>{e.title}</b><br />{formatDate(e.date)}<br />{t('seats_count', { count: b.count })}, {money(b.total)}{b.seats.map((s, i) => <small key={s} style={{ display: 'block' }}>{s} · {b.codes[i]}</small>)}</div>
+          {b.codes.map((code, i) => {
+            const seat = b.seats[i] || ''
+            const qs = new URLSearchParams({
+              code,
+              event: String(e.id),
+              seat,
+              holder: user.name || '',
+              order: String(b.id),
+              price: String(b.count ? (b.total / b.count).toFixed(2) : e.price),
+            }).toString()
+            const ticketUrl = `${window.location.origin}/ticket?${qs}`
+            return <Link key={code} to={`/ticket?${qs}`} title={t('Ouvrir le billet')}>
+              <img className="qr" alt={`${t('Billet QR')} ${code}`} src={`https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(ticketUrl)}`} />
+            </Link>
+          })}
+          <button className="ghost" onClick={() => toggleResale(b.id)}>{t(b.resale ? 'Retirer de la revente' : 'Revendre')}</button>
+          <button className="ghost" onClick={() => cancel(b.id)}>{t('Annuler')}</button></div> })}</>}
+      {tab === 'profile' && <div className="col"><h2>{t('Mon profil')}</h2>
+        <Identity key={user.id} title={t(user.id ? 'Compte connecté' : 'Se connecter')} action={t(user.id ? 'Changer de compte' : 'Se connecter')} />
+        <label>{t('Ville')}<input value={user.city} onChange={ev => setUser({ ...user, city: ev.target.value })} /></label></div>}
+      {tab === 'favorites' && <><h2>{t('Mes favoris')}</h2><EventList items={events.filter(e => favorites.includes(e.id))} empty={t('Aucun favori pour le moment.')} /></>}
+      {tab === 'settings' && <div className="col"><h2>{t('Paramètres')}</h2><button className="ghost" onClick={() => { localStorage.clear(); sessionStorage.clear(); location.reload() }}>{t('Me déconnecter et effacer mes données locales')}</button></div>}
     </section>
   </div>
 }

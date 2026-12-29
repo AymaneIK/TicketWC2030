@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, useStore } from './api'
+import { t } from './i18n'
 import Identity from './Identity'
 
 // File d'attente réelle : le serveur n'admet qu'un nombre limité d'acheteurs à la fois
@@ -27,16 +28,16 @@ export default function WaitingRoom({ children }) {
     return () => { live = false; clearTimeout(timer) }
   }, [user.id, attempt])
 
-  if (!user.id) return <Identity title="Identifiez-vous pour réserver" />
+  if (!user.id) return <Identity title={t('Identifiez-vous pour réserver')} />
   if (state === 'ACTIVE') return children
   if (error || state === 'NONE') return <div className="queue box">
-    <h2>{error || 'Vous avez quitté la file d’attente.'}</h2><br />
-    <button className="btn" onClick={() => setAttempt(attempt + 1)}>Réessayer</button>
+    <h2>{error || t('Vous avez quitté la file d’attente.')}</h2><br />
+    <button className="btn" onClick={() => setAttempt(attempt + 1)}>{t('Réessayer')}</button>
   </div>
   return <div className="queue box">
     <div className="queue-spinner" />
-    <h2>Vous êtes dans la file d’attente</h2>
-    <p>Ne fermez pas cette page, votre tour arrive.</p><br />
-    <Link className="ghost" to="/events">Quitter la file</Link>
+    <h2>{t('Vous êtes dans la file d’attente')}</h2>
+    <p>{t('Ne fermez pas cette page, votre tour arrive.')}</p><br />
+    <Link className="ghost" to="/events">{t('Quitter la file')}</Link>
   </div>
 }

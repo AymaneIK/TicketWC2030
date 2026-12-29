@@ -1,11 +1,13 @@
-import { money } from '../i18n'
+import { money, t } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, useStore, formatDate } from '../api'
 import Arena, { stadiumSeats, courtSeats } from '../Arena'
 import TangerStadium from '../TangerStadium'
+import HoldTimer from '../HoldTimer'
 
 const MAX = 4 // même limite que le serveur
+const SEAT_HOLD_MS = 90 * 1000 // 1 min 30 sec pour choisir ses places
 
 export default function Seats() {
   const { events, user } = useStore()
@@ -15,6 +17,7 @@ export default function Seats() {
   const [picked, setPicked] = useState([])     // places choisies dans le stade 3D
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [seatDeadline] = useState(() => Date.now() + SEAT_HOLD_MS)
   const navigate = useNavigate()
   const is3d = e?.layout === 'tanger3d'
 
@@ -37,8 +40,8 @@ export default function Seats() {
   }, [e?.id])
 
   const taken = useMemo(() => (seats || []).filter(s => s.status !== 'AVAILABLE').map(s => ({ label: s.label, status: s.status })), [seats])
-  if (!e) return <p>Événement introuvable.</p>
-  if (!seats) return <p>{error || 'Chargement du plan de salle…'}</p>
+  if (!e) return <p>{t('Événement introuvable.')}</p>
+  if (!seats) return <p>{error || t('Chargement du plan de salle…')}</p>
 
   const visual = e.layout === 'court' ? courtSeats : e.layout === 'stadium' ? stadiumSeats : null
   const shown = visual?.slice(0, seats.length).map((s, i) => ({ ...s, id: seats[i].id, busy: seats[i].status !== 'AVAILABLE' }))
@@ -48,7 +51,7 @@ export default function Seats() {
   const total = is3d ? picked.reduce((sum, p) => sum + price3d(p), 0) : chosen.reduce((sum, s) => sum + Number(s.price), 0)
   const prices = [...new Set(seats.map(s => Number(s.price)))].sort((a, b) => b - a)
   const zone = price => `z${[0, 96, 216][prices.indexOf(price)] ?? 216}`
-  const zoneName = price => ['Or', 'Argent', 'Normal'][prices.indexOf(price)] || 'Normal'
+  const zoneName = price => t(['Or', 'Argent', 'Normal'][prices.indexOf(price)] || 'Normal')
   const toggle = id => setSelected(s => s.includes(id) ? s.filter(x => x !== id) : s.length < MAX ? [...s, id] : s)
 
   const confirm = async () => {
@@ -65,23 +68,24 @@ export default function Seats() {
   }
 
   return <>
-    <Link to={`/events/${e.id}`}>← Retour</Link>
+    <Link to={`/events/${e.id}`}>{t('← Retour')}</Link>
+    <HoldTimer deadline={seatDeadline} duration={SEAT_HOLD_MS} label={t('Temps restant pour choisir vos places')} onExpire={() => navigate(`/events/${e.id}`, { replace: true, state: { expired: true } })} />
     <div className={`seats-layout ${is3d ? 'wide' : ''}`}>
-      <div><h2>Sélection de vos sièges</h2><p><b>{e.title}</b> · {e.venue}, {e.city} · {formatDate(e.date)}</p>
+      <div><h2>{t('Sélection de vos sièges')}</h2><p><b>{e.title}</b> · {e.venue}, {e.city} · {formatDate(e.date)}</p>
         {is3d ? <TangerStadium taken={taken} onChange={setPicked} />
           : shown ? <Arena basket={e.layout === 'court'} seats={shown} selected={selected} toggle={toggle} price={e.price} />
-          : <><div className="stage">{e.category === 'concert' ? 'SCÈNE' : 'TERRAIN'}</div>
-            <div id="map">{seats.map(s => <button key={s.id} disabled={s.status !== 'AVAILABLE'} aria-label={`Siège ${s.label}`} title={`${s.label}, ${zoneName(Number(s.price))} : ${money(s.price)}`}
+          : <><div className="stage">{t(e.category === 'concert' ? 'SCÈNE' : 'TERRAIN')}</div>
+            <div id="map">{seats.map(s => <button key={s.id} disabled={s.status !== 'AVAILABLE'} aria-label={t('Siège {label}', { label: s.label })} title={`${s.label}, ${zoneName(Number(s.price))} : ${money(s.price)}`}
               className={`seat ${zone(Number(s.price))} ${s.status !== 'AVAILABLE' ? 'busy' : ''} ${selected.includes(s.id) ? 'sel' : ''}`} onClick={() => toggle(s.id)} />)}</div></>}
-        <p><i className="dot" />Disponible <i className="dot sel" />Sélectionné <i className="dot busy" />Occupé</p></div>
-      <div className="box summary"><h3>{e.title}</h3><p className="row"><span>{count} place(s), {MAX} maximum</span><b>{money(total)}</b></p>
+        <p><i className="dot" />{t('Disponible')} <i className="dot sel" />{t('Sélectionné')} <i className="dot busy" />{t('Occupé')}</p></div>
+      <div className="box summary"><h3>{e.title}</h3><p className="row"><span>{t('seats_count_max', { count, max: MAX })}</span><b>{money(total)}</b></p>
         {is3d ? <>
-          <p className="legend z0">Tribune basse : {money(e.price * 2)}</p><p className="legend z96">Tribune haute : {money(e.price)}</p>
+          <p className="legend z0">{t('Tribune basse : {price}', { price: money(e.price * 2) })}</p><p className="legend z96">{t('Tribune haute : {price}', { price: money(e.price) })}</p>
           <ul>{picked.map(p => <li key={p.id}>{p.label}, {money(price3d(p))}</li>)}</ul>
         </> : <>{prices.map(p => <p key={p} className={`legend ${zone(p)}`}>{zoneName(p)} : {money(p)}</p>)}
           <ul>{chosen.map(s => <li key={s.id}>{s.label}, {money(s.price)}</li>)}</ul></>}
         {error && <p className="hold urgent" role="alert">{error}</p>}
-        <button className="btn" disabled={!count || busy} onClick={confirm}>Passer au paiement</button></div>
+        <button className="btn" disabled={!count || busy} onClick={confirm}>{t('Passer au paiement')}</button></div>
     </div>
   </>
 }

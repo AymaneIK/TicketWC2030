@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import useWiki from './useWiki'
+import { t } from './i18n'
 
 const cities = { Tanger: [35.77, -5.8], Benslimane: [33.61, -7.12], Rabat: [34.02, -6.84], Marrakech: [31.63, -8], Agadir: [30.43, -9.6], Casablanca: [33.57, -7.59], Fès: [34.03, -5] }
 const stadiums = {
@@ -19,11 +20,11 @@ export function Weather({ city, date }) {
       .then(r => r.json()).then(d => setW({ max: d.daily.temperature_2m_max[0], min: d.daily.temperature_2m_min[0], rain: d.daily.precipitation_sum[0] }))
       .catch(() => setW(null))
   }, [city, date])
-  return <div className="box"><h3>Météo à {city}</h3>
-    {w === undefined ? <p>Chargement…</p> : w === null ? <p>Météo indisponible pour le moment.</p> : <>
-      <div className="temp">{Math.round(w.max)}°C</div><p>Minimum {Math.round(w.min)}°C, pluie {w.rain} mm</p>
-      <p><b>Conseil :</b> {w.rain > 1 ? 'prenez un imperméable.' : w.max > 30 ? 'casquette, eau et crème solaire.' : w.min < 14 ? 'prévoyez une veste.' : 'conditions agréables, venez léger.'}</p>
-      <small>Relevé à la même date en 2025, pas une prévision.</small></>}
+  return <div className="box"><h3>{t('Météo à {city}', { city })}</h3>
+    {w === undefined ? <p>{t('Chargement…')}</p> : w === null ? <p>{t('Météo indisponible pour le moment.')}</p> : <>
+      <div className="temp">{Math.round(w.max)}°C</div><p>{t('weather_summary', { min: Math.round(w.min), rain: w.rain })}</p>
+      <p><b>{t('Conseil :')}</b> {t(w.rain > 1 ? 'prenez un imperméable.' : w.max > 30 ? 'casquette, eau et crème solaire.' : w.min < 14 ? 'prévoyez une veste.' : 'conditions agréables, venez léger.')}</p>
+      <small>{t('Relevé à la même date en 2025, pas une prévision.')}</small></>}
   </div>
 }
 
@@ -35,13 +36,13 @@ export default function Venue({ e }) {
   const gates = { Nord: 'Portes A-C, tribune nord', Sud: 'Portes D-F, tribune sud', Est: 'Portes G-H, familles', Ouest: 'Porte VIP et accès mobilité réduite' }
   return <>
     <div className="two">
-      <div className="box"><h3>{e.venue}</h3>{photo && <><img className="stadium" src={photo} alt={e.venue} /><a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(wiki)}`}>Source photo : Wikipédia</a></>}<p>{tip}</p></div>
-      <div className="box"><div className="row top"><h3>Plan d’accès</h3><button className="ghost" onClick={() => setSat(!sat)}>{sat ? 'Voir le plan des rues' : 'Voir le satellite'}</button></div><iframe title="Carte" loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(`${e.venue}, ${e.city}, Maroc`)}&t=${sat ? 'k' : 'm'}&z=16&output=embed`} /></div>
+      <div className="box"><h3>{e.venue}</h3>{photo && <><img className="stadium" src={photo} alt={e.venue} /><a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(wiki)}`}>{t('Source photo : Wikipédia')}</a></>}<p>{tip && t(tip)}</p></div>
+      <div className="box"><div className="row top"><h3>{t('Plan d’accès')}</h3><button className="ghost" onClick={() => setSat(!sat)}>{t(sat ? 'Voir le plan des rues' : 'Voir le satellite')}</button></div><iframe title={t('Carte')} loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(`${e.venue}, ${e.city}, Maroc`)}&t=${sat ? 'k' : 'm'}&z=16&output=embed`} /></div>
     </div>
     <div className="two">
       <Weather city={e.city} date={e.date} />
-      <div className="box"><h3>Entrées</h3><div className="gates">{Object.keys(gates).map(g => <button key={g} className={g === gate ? 'btn' : 'ghost'} onClick={() => setGate(g)}>{g}</button>)}</div>
-        <p><b>{gates[gate]}</b></p><p>Ouverture 2 h avant le début.</p><ul><li>Billet QR et pièce d’identité</li><li>Interdits : bouteilles en verre, fumigènes</li><li>Arrivez tôt et préférez les transports ou navettes</li></ul><small>Plan et règles fictifs, pour la démo.</small></div>
+      <div className="box"><h3>{t('Entrées')}</h3><div className="gates">{Object.keys(gates).map(g => <button key={g} className={g === gate ? 'btn' : 'ghost'} onClick={() => setGate(g)}>{t(g)}</button>)}</div>
+        <p><b>{t(gates[gate])}</b></p><p>{t('Ouverture 2 h avant le début.')}</p><ul><li>{t('Billet QR et pièce d’identité')}</li><li>{t('Interdits : bouteilles en verre, fumigènes')}</li><li>{t('Arrivez tôt et préférez les transports ou navettes')}</li></ul><small>{t('Plan et règles fictifs, pour la démo.')}</small></div>
     </div>
   </>
 }

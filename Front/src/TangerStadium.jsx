@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { t } from './i18n'
 
 // La page 3D de l'équipe (public/stadium/tanger.html) envoie les sièges choisis par postMessage
 export default function TangerStadium({ taken, onChange }) {
@@ -17,8 +18,8 @@ export default function TangerStadium({ taken, onChange }) {
     if (ready) frame.current.contentWindow.postMessage({ type: 'taken', taken }, location.origin)
   }, [ready, taken])
   return <div className="stadium3d">
-    {!ready && <p>Chargement du stade en 3D…</p>}
-    <iframe ref={frame} src="/stadium/tanger.html" title="Grand Stade de Tanger en 3D" allowFullScreen />
-    <button className="ghost" onClick={() => frame.current.requestFullscreen()}>Plein écran</button>
+    {!ready && <p>{t('Chargement du stade en 3D…')}</p>}
+    <iframe ref={frame} src="/stadium/tanger.html" title={t('Grand Stade de Tanger en 3D')} allowFullScreen />
+    <button className="ghost" onClick={() => frame.current.requestFullscreen()}>{t('Plein écran')}</button>
   </div>
 }

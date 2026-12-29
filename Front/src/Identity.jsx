@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useStore } from './api'
+import { t } from './i18n'
 
-export default function Identity({ title = 'Vos informations', action = 'Continuer' }) {
+export default function Identity({ title = t('Vos informations'), action = t('Continuer') }) {
   const { user, login } = useStore()
   const [name, setName] = useState(user.name)
   const [email, setEmail] = useState(user.email)
@@ -13,8 +14,8 @@ export default function Identity({ title = 'Vos informations', action = 'Continu
   }
   return <form className="box col checkout" onSubmit={submit}>
     <h2>{title}</h2>
-    <label>Nom<input required value={name} onChange={e => setName(e.target.value)} /></label>
-    <label>E-mail<input required type="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
+    <label>{t('Nom')}<input required value={name} onChange={e => setName(e.target.value)} /></label>
+    <label>{t('E-mail')}<input required type="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
     {error && <p className="hold urgent" role="alert">{error}</p>}
     <button className="btn">{action}</button>
   </form>

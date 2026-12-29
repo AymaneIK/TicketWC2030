@@ -7,6 +7,7 @@ import { getPref, t } from './i18n'
 import { useEffect, useState } from 'react'
 import Checkout from './pages/Checkout'
 import Resale from './pages/Resale'
+import Ticket from './pages/Ticket'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { Ticket } from 'lucide-react'
@@ -23,7 +24,7 @@ function Shell() {
   const [, setVersion] = useState(0)
   const { pathname } = useLocation()
   const lang = getPref('lang', 'fr')
-  useEffect(() => { document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr' }, [lang])
+  useEffect(() => { document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; document.documentElement.lang = lang }, [lang])
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   // En quittant la réservation, on libère sa place dans la file
   useEffect(() => {
@@ -45,12 +46,12 @@ function Header({ openPrefs }) {
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; localStorage.setItem('theme', dark ? 'dark' : 'light') }, [dark])
   const navigate = useNavigate()
   return <header>
-    <Link to="/" className="logo"><Ticket size={32} color="#7a0c1e" />ArenaPass Maroc</Link>
+    <Link to="/" className="logo"><Ticket size={32} color="#7a0c1e" />{t('ArenaPass Maroc')}</Link>
     <Link to="/events">{t('Événements')}</Link><Link to="/resale">{t('Revente')}</Link><Link to="/about">{t('À propos')}</Link>
-    <input placeholder="Rechercher (ville, artiste…)" aria-label="Rechercher" onChange={e => navigate(`/events?q=${encodeURIComponent(e.target.value)}`, { replace: true })} />
-    <button className="switch" role="switch" aria-checked={dark} aria-label="Mode sombre" onClick={() => setDark(!dark)}><i>{dark ? <Moon size={13} /> : <Sun size={13} />}</i></button>
+    <input placeholder={t('Rechercher (ville, artiste…)')} aria-label={t('Rechercher')} onChange={e => navigate(`/events?q=${encodeURIComponent(e.target.value)}`, { replace: true })} />
+    <button className="switch" role="switch" aria-checked={dark} aria-label={t('Mode sombre')} onClick={() => setDark(!dark)}><i>{dark ? <Moon size={13} /> : <Sun size={13} />}</i></button>
     <button className="ghost" onClick={openPrefs}>{getPref('currency', 'MAD')} | {getPref('lang', 'fr').toUpperCase()}</button>
-    <Link to="/account/profile" className="avatar" aria-label="Mon compte"><User size={20} /></Link>
+    <Link to="/account/profile" className="avatar" aria-label={t('Mon compte')}><User size={20} /></Link>
   </header>
 }
 const AppRoutes = () => <Routes>
@@ -62,10 +63,11 @@ const AppRoutes = () => <Routes>
       {['reservations', 'profile', 'favorites', 'settings'].map(t => <Route key={t} path={`/account/${t}`} element={<Account tab={t} />} />)}
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/resale" element={<Resale />} />
+      <Route path="/ticket" element={<Ticket />} />
       <Route path="/about" element={<About />} />
       <Route path="*" element={<Home />} />
     </Routes>
-const About = () => <div className="center"><h2>À propos</h2><p>ArenaPass Maroc est un projet étudiant de billetterie : football, basket et concerts. Les événements affichés sont des données de démonstration.</p></div>
+const About = () => <div className="center"><h2>{t('À propos')}</h2><p>{t('about_body')}</p></div>
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter><StoreProvider>
