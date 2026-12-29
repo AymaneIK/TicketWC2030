@@ -70,5 +70,6 @@ public class Reservation {
     public BigDecimal getTotalAmount() { return totalAmount; }
     public boolean isForResale() { return forResale; }
     public void setForResale(boolean forResale) { this.forResale = forResale; }
+    public void transferTo(User newOwner) { this.user = newOwner; this.forResale = false; }
     public List<ReservationItem> getItems() { return items; }
 }

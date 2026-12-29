@@ -230,6 +230,21 @@ public class BookingService {
         return reservationRepository.findByStatusAndForResaleTrueOrderByCreatedAtDesc(ReservationStatus.CONFIRMED);
     }
 
+    @Transactional
+    public Reservation buyResale(Long reservationId, Long buyerUserId) {
+        Reservation reservation = lockReservation(reservationId);
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED || !reservation.isForResale()) {
+            throw new BusinessException("Ce billet n'est plus disponible a la revente");
+        }
+        User buyer = userRepository.findById(buyerUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur introuvable : " + buyerUserId));
+        if (reservation.getUser().getId().equals(buyerUserId)) {
+            throw new BusinessException("Vous ne pouvez pas acheter votre propre billet");
+        }
+        reservation.transferTo(buyer);
+        return reservation;
+    }
+
     // ------------------------------------------------------------------
     // CONSULTATION
     // ------------------------------------------------------------------

@@ -116,6 +116,11 @@ public class BookingController {
         return bookingService.getResaleListings().stream().map(ReservationResponse::from).toList();
     }
 
+    @PostMapping("/{id}/resale/buy")
+    public ReservationResponse buyResale(@PathVariable Long id, @RequestParam Long buyerId) {
+        return ReservationResponse.from(bookingService.buyResale(id, buyerId));
+    }
+
     @GetMapping("/{id}")
     public ReservationResponse get(@PathVariable Long id) {
         return ReservationResponse.from(bookingService.getReservation(id));

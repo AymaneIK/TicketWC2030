@@ -83,7 +83,7 @@ export function useResaleListings() {
 }
 
 export const toBooking = r => ({
-  id: r.id, eventId: r.eventId, count: r.items.length, total: Number(r.totalAmount),
+  id: r.id, userId: r.userId, eventId: r.eventId, count: r.items.length, total: Number(r.totalAmount),
   resale: Boolean(r.forResale),
   seats: r.items.map(i => i.seatLabel), codes: r.items.map(i => i.ticketCode).filter(Boolean),
 })

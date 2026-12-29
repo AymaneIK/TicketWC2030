@@ -187,6 +187,8 @@ const words = {
   'Les billets mis en revente au prix d’achat.': ['Tickets resold at face value.', 'تذاكر معروضة لإعادة البيع بنفس سعر الشراء.'],
   'Aucun billet en revente.': ['No tickets listed for resale.', 'لا توجد تذاكر معروضة لإعادة البيع.'],
   'Mettre un billet en vente': ['List a ticket for sale', 'اعرض تذكرة للبيع'],
+  'Acheter': ['Buy', 'شراء'],
+  'Identifiez-vous pour acheter': ['Sign in to buy', 'سجّل الدخول للشراء'],
 
   // Digital Ticket Pass
   'Billet valide': ['Valid pass', 'تذكرة صالحة'],
