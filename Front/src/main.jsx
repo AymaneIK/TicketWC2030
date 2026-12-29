@@ -7,7 +7,7 @@ import { getPref, t } from './i18n'
 import { useEffect, useState } from 'react'
 import Checkout from './pages/Checkout'
 import Resale from './pages/Resale'
-import Ticket from './pages/Ticket'
+import TicketPage from './pages/Ticket'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { Ticket } from 'lucide-react'
@@ -63,7 +63,7 @@ const AppRoutes = () => <Routes>
       {['reservations', 'profile', 'favorites', 'settings'].map(t => <Route key={t} path={`/account/${t}`} element={<Account tab={t} />} />)}
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/resale" element={<Resale />} />
-      <Route path="/ticket" element={<Ticket />} />
+      <Route path="/ticket" element={<TicketPage />} />
       <Route path="/about" element={<About />} />
       <Route path="*" element={<Home />} />
     </Routes>
