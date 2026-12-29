@@ -31,7 +31,7 @@
 <div id="list"></div>
 <div id="bar">
   <span><i style="background:#1d9e75"></i>Libre</span><span><i style="background:#2f7bff"></i>Votre choix</span>
-  <span><i style="background:#808080"></i>Réservée</span><span><i style="background:#6b7280"></i>Vendue</span>
+  <span><i style="background:#f0a81c"></i>Réservée</span><span><i style="background:#6b7280"></i>Vendue</span>
   <b id="info">Zoomez avec la molette puis cliquez sur un siège</b>
   <button id="view" hidden>Voir depuis ce siège</button>
   <button id="back" hidden>Retour au stade</button>
@@ -155,7 +155,7 @@ for (let i = 0; i < 48; i++) {
 }
 
 // Tous les sièges, espacés de 60 cm, avec une allée entre les blocs
-const COLORS = { AVAILABLE: 0x1d9e75, SELECTED: 0x2f7bff, HELD: 0x808080, SOLD: 0x6b7280 };
+const COLORS = { AVAILABLE: 0x1d9e75, SELECTED: 0x2f7bff, HELD: 0xf0a81c, SOLD: 0x6b7280 };
 const isTestBlock = (tierName, blockIndex) => tierName === 'Bas' && blockIndex === 0;
 const defaultStatus = label => label.startsWith('Tribune Bas, bloc 1,') ? 'AVAILABLE' : 'SOLD';
 const seats = [];
