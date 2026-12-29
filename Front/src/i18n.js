@@ -210,9 +210,9 @@ const words = {
   'Siège': ['Head office', 'المقر'],
   'Réseaux sociaux': ['Social media', 'وسائل التواصل'],
   'Nos partenaires': ['Our partners', 'شركاؤنا'],
-  'Tanger, Maroc (adresse à compléter)': ['Tangier, Morocco (address TBD)', 'طنجة، المغرب (العنوان لاحقاً)'],
-  'Téléphone, fax, numéro vert : à compléter': ['Phone, fax, toll-free: TBD', 'الهاتف والفاكس والرقم الأخضر: لاحقاً'],
-  '© 2026 ArenaPass Maroc, projet étudiant. Tous droits réservés.': ['© 2026 ArenaPass Morocco, student project. All rights reserved.', '© 2026 أرينا باس المغرب، مشروع طلابي. جميع الحقوق محفوظة.'],
+  'Tanger, Maroc': ['Tangier, Morocco', 'طنجة، المغرب'],
+  'Téléphone, fax, numéro vert': ['Phone, fax, toll-free', 'الهاتف والفاكس والرقم الأخضر'],
+  '© 2026 ArenaPass Maroc. Tous droits réservés.': ['© 2026 ArenaPass Morocco. All rights reserved.', '© 2026 أرينا باس المغرب. جميع الحقوق محفوظة.'],
 }
 
 // French defaults for keyed template strings
